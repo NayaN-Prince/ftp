@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 Secure File Transfer</h1>
+            <p>AES-256 Encryption + Compression</p>
+        </div>
+        
+        <div class="section">
+            <h3>Upload File</h3>
+            <input type="file" id="fileInput" accept="*/*" style="display: none;">
+            <button id="selectFileBtn" class="btn primary">Select File</button>
+            <div id="selectedFile" class="file-info"></div>
+            
+            <div class="password-section">
+                <label for="uploadPassword">Encryption Password:</label>
+                <input type="password" id="uploadPassword" placeholder="Enter password for encryption">
+            </div>
+            
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="compressCheck" checked> Compress file
+                </label>
+            </div>
+            
+            <button id="uploadBtn" class="btn success" disabled>🔒 Encrypt & Upload</button>
+            <div id="uploadProgress" class="progress-container"></div>
+        </div>
+        
+        <div class="section">
+            <h3>Download Files</h3>
+            <div id="filesList" class="files-list"></div>
+            <button id="refreshBtn" class="btn secondary">🔄 Refresh Files</button>
+        </div>
+        
+        <div class="section">
+            <h3>Download & Decrypt</h3>
+            <div class="password-section">
+                <label for="downloadPassword">Decryption Password:</label>
+                <input type="password" id="downloadPassword" placeholder="Enter password for decryption">
+            </div>
+            <div id="downloadProgress" class="progress-container"></div>
+        </div>
+        
+        <div id="status" class="status"></div>
+    </div>
+    
+    <script src="lib/pako.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
